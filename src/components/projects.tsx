@@ -1,101 +1,62 @@
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Github, ExternalLink } from 'lucide-react';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import StockPredictionChart from './stock-prediction-chart';
+import { Github } from 'lucide-react';
+import { categories, projects, type Category } from '@/lib/portfolio-data';
 
-const Projects = () => {
-  const llmChatAppImage = PlaceHolderImages.find(img => img.id === 'llm-chat-app');
+const filters = ['All', ...categories] as const;
+type Filter = 'All' | Category;
 
-  const projects = [
-    {
-      title: "Stock Prediction Model",
-      description: "A deep learning model using LSTM networks to predict stock price movements based on historical Nifty 50 data.",
-      techStack: ["Python", "LSTM", "Django", "Pandas"],
-      metric: "Achieved 85% directional accuracy on test data.",
-      githubUrl: "#",
-      demoUrl: "#",
-      visualization: <StockPredictionChart />,
-    },
-    {
-      title: "Langchain Demo with Llama2 API",
-      description: "An AI-powered chat application that uses Langchain and the Llama2 API to generate algorithm code for moving average crossover.",
-      techStack: ["Langchain", "Llama2 API", "Next.js", "React"],
-      metric: "Demonstrates generative AI capabilities for finance.",
-      githubUrl: "#",
-      demoUrl: "#",
-      image: llmChatAppImage,
-    },
-  ];
-
+export default function Projects() {
+  const [filter, setFilter] = useState<Filter>('All');
+  const visible = filter === 'All' ? projects : projects.filter(project => project.categories.includes(filter));
   return (
-    <section id="projects" className="space-y-8">
+    <section id="projects" className="scroll-mt-24 space-y-8">
       <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">The Proof (Projects)</h2>
-        <p className="mt-4 max-w-[700px] mx-auto text-muted-foreground md:text-xl/relaxed">
-          A selection of projects that showcase my skills in quantitative finance and web development.
+        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Selected Projects</h2>
+        <p className="mt-4 mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed">
+          Practical work across AI, software engineering, Salesforce and financial analytics. Explore the source code, documentation and project limitations.
         </p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {projects.map((project) => (
+      <div className="flex flex-wrap justify-center gap-2" aria-label="Filter projects">
+        {filters.map(item => (
+          <Button key={item} type="button" variant={filter === item ? 'default' : 'outline'}
+            aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</Button>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground text-center" aria-live="polite">{visible.length} projects</p>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {visible.map(project => (
           <Card key={project.title} className="flex flex-col bg-secondary/50 border-secondary">
-            <CardHeader>
+            <CardHeader className="space-y-3">
+              <div className="flex flex-wrap gap-2">
+                {project.categories.map(category => <Badge key={category} variant="secondary">{category}</Badge>)}
+              </div>
               <CardTitle>{project.title}</CardTitle>
-              <CardDescription>{project.description}</CardDescription>
+              <CardDescription className="leading-relaxed">{project.description}</CardDescription>
             </CardHeader>
-            <CardContent className="flex-grow">
-              {project.visualization ? (
-                project.visualization
-              ) : project.image ? (
-                <div className="aspect-video relative rounded-md overflow-hidden border">
-                  <Image
-                    src={project.image.imageUrl}
-                    alt={project.image.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={project.image.imageHint}
-                  />
-                </div>
-              ) : null}
-              <div className="mt-4">
-                <p className="font-semibold text-sm text-primary">{project.metric}</p>
+            <CardContent className="flex-grow space-y-4">
+              <p className="border-l-2 border-primary pl-3 text-sm leading-relaxed text-foreground">{project.highlight}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.techStack.map(tech => <Badge key={tech} variant="outline">{tech}</Badge>)}
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col items-start gap-4">
-              <div className="flex flex-wrap gap-2">
-                <span className="text-sm font-semibold mr-2">Tech Stack:</span>
-                {project.techStack.map((tech) => (
-                  <Badge key={tech} variant="outline" className="text-primary border-primary">
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-              <div className="flex gap-4">
-                {project.githubUrl && project.githubUrl !== '#' && (
-                  <Button asChild variant="outline">
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github />
-                      Source Code
-                    </a>
-                  </Button>
-                )}
-                {project.demoUrl && project.demoUrl !== '#' && (
-                  <Button asChild>
-                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink />
-                      Live Demo
-                    </a>
-                  </Button>
-                )}
-              </div>
+            <CardFooter>
+              <Button asChild variant="outline" className="w-full sm:w-auto">
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${project.title}`}>
+                  <Github className="h-4 w-4 mr-2" /> Source Code
+                </a>
+              </Button>
             </CardFooter>
           </Card>
         ))}
       </div>
+      <div className="text-center">
+        <Button asChild variant="secondary"><a href="https://github.com/Vikashkumar9262?tab=repositories" target="_blank" rel="noopener noreferrer">View all repositories</a></Button>
+      </div>
     </section>
   );
-};
-
-export default Projects;
+}
