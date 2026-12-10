@@ -1,17 +1,13 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Alpha Terminal',
-  description: 'A quantitative finance portfolio by Vikash Kumar.',
+  title: 'Vikash Kumar | AI/ML & Full-Stack Software Engineering',
+  description: 'Portfolio of Vikash Kumar: AI and machine learning, full-stack applications, Salesforce CRM automation, data analytics and quantitative research projects.',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark">
       <head>
