@@ -2,89 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer base {
   :root {
-    --background: 0 0% 7%; /* #121212 */
-    --foreground: 0 0% 98%; /* almost white */
-
-    --card: 0 0% 12%; /* #1E1E1E */
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 111 100% 54%; /* #39FF14 */
-    --primary-foreground: 0 0% 7%; /* #121212 */
-
-    --secondary: 212 11% 16%; /* #24292F */
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 212 11% 25%;
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 111 100% 54%;
-    --accent-foreground: 0 0% 7%;
-
-    --destructive: 10 100% 57%; /* #FF2400 */
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 212 11% 25%;
-    --input: 212 11% 25%;
-    --ring: 111 100% 54%;
-
-    --chart-1: 111 100% 54%;
-    --chart-2: 10 100% 57%;
-    --chart-3: 212 11% 16%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --background: 220 43% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 45% 94%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 25% 35%;
+    --accent: 210 70% 94%;
+    --accent-foreground: 221 75% 38%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 28% 87%;
+    --input: 214 28% 87%;
+    --ring: 221 83% 53%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 173 80% 30%;
+    --chart-3: 258 70% 60%;
+    --chart-4: 35 85% 48%;
+    --chart-5: 210 40% 45%;
+    --radius: 0.85rem;
   }
-  .dark {
-    --background: 0 0% 7%; /* #121212 */
-    --foreground: 0 0% 98%; /* almost white */
 
-    --card: 0 0% 12%; /* #1E1E1E */
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 111 100% 54%; /* #39FF14 */
-    --primary-foreground: 0 0% 7%; /* #121212 */
-
-    --secondary: 212 11% 16%; /* #24292F */
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 212 11% 25%;
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 111 100% 54%;
-    --accent-foreground: 0 0% 7%;
-
-    --destructive: 10 100% 57%; /* #FF2400 */
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 212 11% 25%;
-    --input: 212 11% 25%;
-    --ring: 111 100% 54%;
-    
-    --chart-1: 111 100% 54%;
-    --chart-2: 10 100% 57%;
-    --chart-3: 212 11% 16%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+  }
+
+  ::selection {
+    background: #DBEAFE;
+    color: #0F172A;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .portfolio-card {
+    @apply rounded-2xl border bg-white;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+    transition: transform 180ms ease,
+                box-shadow 180ms ease,
+                border-color 180ms ease;
+  }
+
+  .portfolio-card:hover {
+    transform: translateY(-3px);
+    border-color: #93C5FD;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-widest;
+    color: #0F766E;
+  }
+
+  .section-heading {
+    @apply mt-3 text-3xl font-bold sm:text-4xl;
+    color: #0F172A;
+  }
+
+  .section-description {
+    @apply mt-3 max-w-2xl text-base text-muted-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

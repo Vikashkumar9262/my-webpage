@@ -1,60 +1,86 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  GraduationCap,
+  BriefcaseBusiness,
+  Award,
+  BookOpen
+} from 'lucide-react';
 
-const Experience = () => {
+export default function Experience() {
   return (
-    <section id="experience" className="space-y-8">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Experience & Certifications</h2>
-        <p className="mt-4 max-w-[700px] mx-auto text-muted-foreground md:text-xl/relaxed">
-          Demonstrating practical skills and continuous learning.
-        </p>
-      </div>
-      <div className="grid gap-8 md:grid-cols-2">
-        <div className="space-y-8">
-          <Card className="bg-secondary/50 border-secondary">
-            <CardHeader>
-              <CardTitle>Freelance Quant</CardTitle>
-              <CardDescription>2022 - Present</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                Managed a freelance portfolio focusing on trend-following models. Developed and backtested various quantitative strategies, delivering data-driven insights to clients.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-secondary/50 border-secondary">
-            <CardHeader>
-              <CardTitle>Data Analyst Intern</CardTitle>
-              <CardDescription>June 2024 – July 2024 | Make360, Landran, Mohali</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                Managed all data handling for the completion of a college ERP application.
-              </p>
-            </CardContent>
-          </Card>
+    <section id="experience" className="scroll-mt-24">
+      <p className="section-label">My background</p>
+      <h2 className="section-heading">Experience & Education</h2>
+
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="portfolio-card p-7">
+          <BriefcaseBusiness className="h-7 w-7 text-blue-700" />
+          <h3 className="mt-4 text-lg font-bold">
+            Make360
+          </h3>
+          <p className="mt-2 font-medium text-slate-800">
+            Data & Software Engineering Intern
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            June 2024 - July 2024
+          </p>
+          <p className="mt-4 text-sm leading-7 text-slate-600">
+            Worked on Python and SQL data workflows,
+            extraction, transformation, validation,
+            modular APIs, documentation and technical
+            troubleshooting.
+          </p>
         </div>
-        <Card className="bg-secondary/50 border-secondary">
-          <CardHeader>
-            <CardTitle>Certifications</CardTitle>
-            <CardDescription>Continuous Professional Development</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2">
-              <li>TechTussle (Phoenix Club): Selected for state round with LSTM project (Team: Little Champ)</li>
-              <li>Deloitte: Forge Tech Job Simulation Oct 2024</li>
-              <li>Programiz: SQL, Python NumPy Aug 2024</li>
-              <li>Programiz: Java Basics May 2024</li>
-              <li>AWS: Academy Cloud Operations Feb 2024</li>
-              <li>AWS: Academy Cloud Foundation Dec 2023</li>
-              <li>AWS: Academy Data Engineering July 2023</li>
-              <li>Internal Hackathon (Team TEAM BIT) | CGC Landran, 2023</li>
-            </ul>
-          </CardContent>
-        </Card>
+
+        <div className="portfolio-card p-7">
+          <GraduationCap className="h-7 w-7 text-blue-700" />
+          <h3 className="mt-4 text-lg font-bold">
+            Chandigarh Group of Colleges
+          </h3>
+          <p className="mt-2 font-medium text-slate-800">
+            B.Tech in Computer Science Engineering
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            Graduated May 2026
+          </p>
+          <p className="mt-4 text-sm leading-7 text-slate-600">
+            Computer science, software development,
+            data structures, machine learning and
+            statistical foundations.
+          </p>
+        </div>
+
+        <div className="portfolio-card p-7">
+          <BookOpen className="h-7 w-7 text-blue-700" />
+          <h3 className="mt-4 text-lg font-bold">
+            WorldQuant University
+          </h3>
+          <p className="mt-2 font-medium text-slate-800">
+            M.Sc. in Financial Engineering
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            In progress
+          </p>
+          <p className="mt-4 text-sm leading-7 text-slate-600">
+            Financial mathematics, statistics,
+            quantitative research and computational
+            finance.
+          </p>
+        </div>
+
+        <div className="portfolio-card p-7">
+          <Award className="h-7 w-7 text-blue-700" />
+          <h3 className="mt-4 text-lg font-bold">
+            Training & Continuous Learning
+          </h3>
+
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-slate-600">
+            <li>WorldQuant University - Applied Data Science Lab</li>
+            <li>AWS Academy - Data Engineering</li>
+            <li>AWS Academy - Cloud Foundations</li>
+            <li>Independent AI and software engineering projects</li>
+          </ul>
+        </div>
       </div>
     </section>
   );
-};
-
-export default Experience;
+}

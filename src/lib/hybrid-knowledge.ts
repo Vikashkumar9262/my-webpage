@@ -33,6 +33,11 @@ export const profile = {
 };
 
 const aliases: Record<string, string[]> = {
+  'medivision-ai': ['medivision', 'medical assistant', 'medical rag', 'medical chatbot'],
+  'medicompare-ai': ['medicompare', 'medicine comparison', 'pharma', 'medicine prices'],
+  '-tb-screen-ai': ['tb screen', 'tuberculosis', 'chest x ray', 'grad cam', 'resnet'],
+  'Quant-Terminal': ['marketgpt', 'mini gpt'],
+  'studio': ['khushboo frames', 'e commerce'],
   'jarvis-local-ai': ['jarvis', 'voice assistant', 'rag assistant'],
   'salesforce-service-automation': ['salesforce', 'crm', 'apex', 'lwc', 'sla'],
   'contentflow-ai': ['contentflow', 'cms', 'publishing'],
@@ -236,6 +241,7 @@ export function buildKnowledge(
     projects: selected.length > 0 ? selected : projects,
     limitations: [
       'Portfolio projects are independent projects.',
+      'Healthcare projects are research prototypes, not clinically validated or intended for medical advice.',
       'Do not claim unverified production deployments or employment.',
       'Agentforce configuration exposure only; activation and functional testing are not verified.',
       'Campaign delivery metrics are simulated.',
