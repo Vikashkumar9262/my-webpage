@@ -1,4 +1,4 @@
-export const categories = ['Software Engineering', 'AI & ML', 'Data & Quant', 'Salesforce'] as const;
+export const categories = ['Software Engineering', 'AI & ML', 'Data & Quant', 'Salesforce', 'Healthcare AI'] as const;
 export type Category = typeof categories[number];
 export type Project = {
   title: string;
@@ -11,6 +11,30 @@ export type Project = {
 const github = 'https://github.com/Vikashkumar9262/';
 
 export const projects: Project[] = [
+  {
+    title: 'MediVision AI',
+    categories: ['Healthcare AI', 'AI & ML', 'Software Engineering'],
+    description: 'Local-first multimodal medical research assistant with document OCR, persistent library retrieval, local language models and evidence-linked responses.',
+    highlight: '38 passing V4 tests documented; hybrid semantic and lexical retrieval, retrieval evaluation and optional PyTorch research adapters. Research only.',
+    techStack: ['Python', 'FastAPI', 'Ollama', 'RAG', 'SQLite', 'OCR', 'PyTorch', 'NumPy', 'Pytest'],
+    githubUrl: github + 'medivision-ai',
+  },
+  {
+    title: 'MediCompare AI',
+    categories: ['Healthcare AI', 'Software Engineering', 'Data & Quant'],
+    description: 'Medicine catalogue and price intelligence prototype with ingredient, strength and dosage-form matching, OCR and comparison of dated price observations.',
+    highlight: 'Strict formulation matching, review gates and source provenance. Not a medicine substitution or prescribing system.',
+    techStack: ['Python', 'FastAPI', 'React', 'SQL', 'PostgreSQL', 'OCR', 'Docker', 'Redis', 'Celery'],
+    githubUrl: github + 'medicompare-ai',
+  },
+  {
+    title: 'TB-Screen AI',
+    categories: ['Healthcare AI', 'AI & ML'],
+    description: 'Chest X-ray research workbench for reproducible model training, cross-site evaluation, domain shift analysis and explainability.',
+    highlight: '800 validated research images; ResNet-18 external ROC-AUC 0.8336. External sensitivity declined to 63.79%. Research only, not clinically validated.',
+    techStack: ['Python', 'PyTorch', 'ResNet-18', 'CNN', 'Grad-CAM', 'FastAPI', 'Streamlit', 'scikit-learn'],
+    githubUrl: github + '-tb-screen-ai',
+  },
   {
     title: 'JARVIS Local AI',
     categories: ['AI & ML', 'Software Engineering'],
@@ -83,13 +107,54 @@ export const projects: Project[] = [
     techStack: ['Next.js', 'FastAPI', 'WebSockets', 'SQLAlchemy', 'SQLite', 'TensorFlow'],
     githubUrl: github + 'predictive-quant-engine',
   },
+  {
+    title: 'MarketGPT',
+    categories: ['AI & ML', 'Data & Quant', 'Software Engineering'],
+    description: 'Experimental transformer-based quantitative forecasting and financial data visualization terminal.',
+    highlight: 'Custom Mini-GPT architecture and statistical telemetry.',
+    techStack: ['Python', 'PyTorch', 'Transformers', 'FastAPI', 'Next.js', 'TypeScript'],
+    githubUrl: github + 'Quant-Terminal',
+  },
+  {
+    title: 'BankNifty Analytics',
+    categories: ['Data & Quant', 'Software Engineering'],
+    description: 'Financial analytics application with technical indicators, chart visualization and a Python API backend.',
+    highlight: 'Interactive financial analysis dashboard.',
+    techStack: ['React', 'Python', 'FastAPI', 'JavaScript', 'Data Visualization'],
+    githubUrl: github + 'Stock-banknifty_analytics',
+  },
+  {
+    title: 'TradeAI',
+    categories: ['Software Engineering', 'Data & Quant'],
+    description: 'Mobile trading application prototype combining portfolio views, market analytics and investment interface experiments.',
+    highlight: 'Flutter mobile application and financial analytics interface; not verified live brokerage execution.',
+    techStack: ['Flutter', 'Dart', 'Supabase', 'REST APIs'],
+    githubUrl: github + 'TradeAI',
+  },
+  {
+    title: 'AiTrade',
+    categories: ['AI & ML', 'Software Engineering', 'Data & Quant'],
+    description: 'Experimental AI-assisted financial analysis interface with market search, charting and simulated model predictions.',
+    highlight: 'Financial AI interface prototype, not investment advice.',
+    techStack: ['Next.js', 'TypeScript', 'React', 'Firebase', 'Generative AI'],
+    githubUrl: github + 'AiTrade',
+  },
+  {
+    title: 'Khushboo Frames',
+    categories: ['Software Engineering'],
+    description: 'E-commerce application prototype for browsing custom photo frames, shopping carts and checkout interfaces.',
+    highlight: 'Responsive component-based storefront.',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    githubUrl: github + 'studio',
+  },
 ];
 
 export const skillGroups = [
-  { title: 'Languages & Web', skills: ['Python', 'JavaScript', 'SQL', 'HTML', 'CSS', 'React', 'Next.js', 'Vite'] },
+  { title: 'Healthcare AI & Computer Vision', skills: ['OpenCV (learning)', 'PyTorch', 'ResNet', 'Grad-CAM', 'OCR', 'Document Processing', 'Cross-site Evaluation', 'Domain Shift', 'Retrieval Evaluation'] },
+  { title: 'Languages & Web', skills: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS', 'React', 'Next.js', 'Vite'] },
   { title: 'Backend & Databases', skills: ['FastAPI', 'Django', 'REST APIs', 'WebSockets', 'PostgreSQL', 'SQLite', 'SQLAlchemy', 'Celery', 'Redis'] },
   { title: 'Machine Learning', skills: ['PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'XGBoost', 'CNN', 'LSTM', 'Model Evaluation'] },
-  { title: 'Generative AI', skills: ['LangChain', 'LangGraph', 'Ollama', 'RAG', 'Embeddings', 'LLM APIs', 'Prompt Engineering'] },
+  { title: 'Generative AI', skills: ['LangChain', 'LangGraph', 'Ollama', 'RAG', 'Hybrid Retrieval', 'BM25', 'Embeddings', 'LLM APIs', 'Prompt Engineering'] },
   { title: 'Data & Quant Analytics', skills: ['Pandas', 'NumPy', 'Statsmodels', 'Power BI', 'Excel', 'Time Series', 'Forecasting', 'Backtesting'] },
   { title: 'Salesforce', skills: ['Apex', 'Apex Triggers', 'LWC', 'SOQL', 'SOSL', 'Salesforce Flow', 'Permission Sets', 'Field-Level Security', 'Reports & Dashboards', 'Agentforce (configuration exposure)'] },
   { title: 'Testing & DevOps', skills: ['Git', 'GitHub', 'Docker', 'Docker Compose', 'Pytest', 'Apex Unit Tests', 'GitHub Actions', 'Salesforce CLI'] },

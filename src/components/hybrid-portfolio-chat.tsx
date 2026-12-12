@@ -51,6 +51,9 @@ const welcome: Message = {
 
 const suggestions = [
   'What are his technical skills?',
+  'Explain MediVision AI.',
+  'Tell me about TB-Screen AI.',
+  'Explain MediCompare AI.',
   'Explain Salesforce CRM.',
   'Tell me about JARVIS Local AI.',
   'Show all projects.',
@@ -262,7 +265,7 @@ export default function HybridPortfolioChat() {
       {open && (
         <section
           aria-label="JARVIS portfolio assistant"
-          className="fixed bottom-24 right-4 z-[100] flex h-[min(650px,75dvh)] w-[calc(100%-2rem)] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-primary/40 bg-background shadow-2xl"
+          className="fixed bottom-24 right-4 z-[100] flex h-[min(650px,75dvh)] w-[calc(100%_-_2rem)] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-primary/40 bg-background shadow-2xl"
         >
           <header className="flex items-center gap-3 border-b bg-secondary p-4">
             <div className="rounded-full bg-primary/10 p-3">
@@ -308,7 +311,7 @@ export default function HybridPortfolioChat() {
                 key={index}
                 className={
                   message.role === 'user'
-                    ? 'ml-8 rounded-xl bg-primary/15 p-3'
+                    ? 'ml-8 rounded-xl bg-primary/10 p-3'
                     : 'mr-6 rounded-xl bg-secondary p-3'
                 }
               >
